@@ -10,7 +10,10 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@tk2000cs/tk-ds-vue": "^1.6.0",
     "pinia": "^4.0.3",
+    "tailwindcss": "^4.3.5",
     "vue": "rc",
     "vue-router": "^5.3.1"
   },

@@ -11,14 +11,22 @@ import {
 import Lista from '@/components/listTasks.vue'
 import Edit from '@/components/editTask.vue'
 import TelaInicial from '@/components/inicialScreen.vue'
-import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { ref, watch } from 'vue'
 
 const valor = ref('')
+const router = useRouter()
 const items = [
-  { label: 'Início', icon: 'home-4-fill', to: '/' },
-  { label: 'Tarefas', icon: 'list-check-3', to: '/home' },
-  { label: 'Sobre', icon: 'code-s-slash-fill', to: '/about' },
+  { label: 'Início', icon: 'home-4-fill', value: '/' },
+  { label: 'Tarefas', icon: 'list-check-3', value: '/tasks' },
+  { label: 'Sobre', icon: 'code-s-slash-fill', value: '/about' },
 ]
+watch(
+  () => valor.value,
+  (endereco) => {
+    router.push(endereco)
+  },
+)
 </script>
 
 <template>
@@ -40,16 +48,12 @@ const items = [
       </template>
 
       <template #sidebar>
-        {{ valor }}
-        <Tabs class="p-5" v-model="valor" :items="items" orientation="vertical" />
+        <Tabs class="p-5" v-model="valor" :items="items" orientation="vertical" nav-only />
       </template>
 
       <template #default>
-        <Lista></Lista>
-        <!-- <TelaInicial></TelaInicial> -->
+        <router-view></router-view>
       </template>
     </PlatformLayout>
-
-    <router-view></router-view>
   </main>
 </template>

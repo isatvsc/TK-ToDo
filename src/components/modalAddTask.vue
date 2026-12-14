@@ -1,20 +1,15 @@
 <script setup>
-import { TextInput, Modal, Button, Icon } from '@tk2000cs/tk-ds-vue'
+import { TextInput, Modal, Button } from '@tk2000cs/tk-ds-vue'
 import { ref, watch } from 'vue'
 
 const props = defineProps({
   open: Boolean,
 })
 const emit = defineEmits(['salvar', 'update:open'])
+
 const titulo = ref('')
 const descricao = ref('')
-
-const salvarCriar = () => {
-  emit('salvar', { titulo: titulo.value, descricao: descricao.value })
-  titulo.value = ''
-  descricao.value = ''
-  emit('update:open', false)
-}
+const erro = ref(false)
 
 watch(
   () => props.open,
@@ -22,24 +17,30 @@ watch(
     if (!aberto) {
       titulo.value = ''
       descricao.value = ''
+      erro.value = false
     }
   },
 )
+
+const salvarCriar = () => {
+  if (!titulo.value.trim()) {
+    erro.value = true
+    return
+  }
+  emit('salvar', { titulo: titulo.value.trim(), descricao: descricao.value.trim() })
+  emit('update:open', false)
+}
 </script>
+
 <template>
   <div>
     <Modal
       title="Criar tarefa"
       size="md"
+      hide-close
       :open="open"
       @update:open="emit('update:open', $event)"
-      hide-close
     >
-      <!-- <template #trigger>
-        <Button variant="stroke" tone="neutral">
-          <Icon name="add-line"></Icon>
-        </Button>
-      </template> -->
       <div>
         <TextInput
           v-model="titulo"
@@ -48,6 +49,7 @@ watch(
           required
           label="Adicionar título"
         />
+        <p v-if="erro" class="pt-2 text-sm text-red-500">O título é obrigatório.</p>
       </div>
       <div>
         <TextInput
@@ -55,14 +57,13 @@ watch(
           v-model="descricao"
           placeholder="adicione sua descrição.."
           :maxlength="120"
-          required
           label="Adicionar descrição"
         />
       </div>
       <template #footer>
-        <Button variant="lighter" tone="neutral" size="xs" @click="emit('update:open', false)"
-          >Cancelar</Button
-        >
+        <Button variant="lighter" tone="neutral" size="xs" @click="emit('update:open', false)">
+          Cancelar
+        </Button>
         <Button size="xs" @click="salvarCriar()">Salvar alterações</Button>
       </template>
     </Modal>

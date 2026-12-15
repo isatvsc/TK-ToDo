@@ -8,9 +8,6 @@ import {
   Icon,
   ContentLabel,
 } from '@tk2000cs/tk-ds-vue'
-import Lista from '@/components/listTasks.vue'
-import Edit from '@/components/editTask.vue'
-import TelaInicial from '@/components/inicialScreen.vue'
 import { useRouter } from 'vue-router'
 import { ref, watch } from 'vue'
 
@@ -37,13 +34,15 @@ watch(
       variant="flush"
     >
       <template #header>
-        <div class="p-3 flex bg-[#122368]">
-          <ContentLabel
-            class="cursor-pointer"
-            icon="user"
-            title="Sophia Williams"
-            description="sophiaw@gmail.com"
-          />
+        <div class="p-3 flex bg-[#ce5e12]">
+          <div class="bg-black">
+            <ContentLabel
+              class="cursor-pointer"
+              icon="user"
+              title="Sophia Williams"
+              description="sophiaw@gmail.com"
+            />
+          </div>
         </div>
       </template>
 

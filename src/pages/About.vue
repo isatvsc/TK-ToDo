@@ -26,7 +26,14 @@ const tecnologias = [
     <p class="pt-2 opacity-70">Tecnologias Utilizadas:</p>
 
     <div class="grid gap-4 pt-6 sm:grid-cols-2 lg:grid-cols-3">
-      <Card v-for="tec in tecnologias" :key="tec.nome" hover="lift" enter="fade" interactive>
+      <Card
+        v-for="tec in tecnologias"
+        :key="tec.nome"
+        hover="lift"
+        enter="fade"
+        interactive
+        class="hover:bg-[#ce5e12]!"
+      >
         <h3 class="font-bold">{{ tec.nome }}</h3>
         <p class="pt-2 text-sm opacity-80">{{ tec.descricao }}</p>
       </Card>

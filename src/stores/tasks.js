@@ -1,7 +1,6 @@
-// stores/counter.js
 import { defineStore } from 'pinia'
 
-export const useTaskStore = defineStore('counter', {
+export const useTaskStore = defineStore('app', {
   state: () => {
     items: [
       { text: 'Início', icon: 'home-4-fill', to: '/home' },
@@ -10,7 +9,5 @@ export const useTaskStore = defineStore('counter', {
     ]
   },
 
-  actions: {
-    addTask() {},
-  },
+  actions: {},
 })

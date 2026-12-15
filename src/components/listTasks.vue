@@ -13,9 +13,7 @@ const ler = (chave, padrao) => {
   }
 }
 
-const linhas = ref(
-  ler('tasks', []).map((t) => ({ ...t, id: String(t.id), concluida: t.concluida ?? false })),
-)
+const linhas = ref(ler('tasks', []).map((t) => ({ ...t, id: String(t.id) })))
 const idsExistentes = linhas.value.map((t) => t.id)
 const selecionadas = ref(
   ler('selecionadas', [])
@@ -27,9 +25,7 @@ watch(linhas, () => localStorage.setItem('tasks', JSON.stringify(linhas.value)),
 watch(
   selecionadas,
   () => localStorage.setItem('selecionadas', JSON.stringify(selecionadas.value)),
-  {
-    deep: true,
-  },
+  { deep: true },
 )
 
 const pronto = ref(false)
@@ -39,6 +35,7 @@ const mudouSelecao = (novo) => {
   selecionadas.value = novo.map(String)
 }
 
+// ---------- estados ----------
 const ordenacao = ref(null)
 const busca = ref('')
 const modalCriar = ref(false)
@@ -49,7 +46,6 @@ const tarefaEditando = ref(null)
 const tarefaExcluindo = ref(null)
 
 const colunas = ref([
-  { key: 'concluida', label: 'Feita' },
   { key: 'titulo', label: 'Título' },
   { key: 'descricao', label: 'Descrição' },
   { key: 'criadaEm', label: 'Criada em' },
@@ -68,7 +64,6 @@ const linhasFiltradas = computed(() => {
     (t) => t.titulo.toLowerCase().includes(texto) || t.descricao.toLowerCase().includes(texto),
   )
 })
-const totalConcluidas = computed(() => linhas.value.filter((t) => t.concluida).length)
 
 const textoExclusao = computed(() =>
   excluirVarias.value
@@ -83,7 +78,6 @@ const criarTask = (ficha) => {
     id: String(Date.now()),
     titulo: ficha.titulo,
     descricao: ficha.descricao,
-    concluida: false,
     criadaEm: new Date().toISOString(),
   })
 }
@@ -94,11 +88,6 @@ const atualizarTask = (ficha) => {
     tarefa.titulo = ficha.titulo
     tarefa.descricao = ficha.descricao
   }
-}
-
-const alternarConcluida = (row) => {
-  const tarefa = linhas.value.find((t) => t.id === row.id)
-  if (tarefa) tarefa.concluida = !tarefa.concluida
 }
 
 const confirmarExclusao = () => {
@@ -155,7 +144,7 @@ const escolherOpcao = (opcao, tarefa) => {
     </div>
 
     <p class="pt-4 text-sm opacity-70">
-      {{ linhas.length }} tarefa(s) · {{ totalConcluidas }} concluída(s)
+      {{ linhas.length }} tarefa(s) · {{ selecionadas.length }} selecionada(s)
     </p>
 
     <div class="pt-4">
@@ -170,14 +159,6 @@ const escolherOpcao = (opcao, tarefa) => {
         selectable
         :min-width="420"
       >
-        <template #cell-concluida="{ row }">
-          <input type="checkbox" :checked="row.concluida" @change="alternarConcluida(row)" />
-        </template>
-
-        <template #cell-titulo="{ row }">
-          <span :class="{ 'line-through opacity-50': row.concluida }">{{ row.titulo }}</span>
-        </template>
-
         <template #cell-criadaEm="{ row }">
           {{ formatarData(row.criadaEm) }}
         </template>

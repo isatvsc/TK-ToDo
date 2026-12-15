@@ -1,5 +1,3 @@
-<!-- TAREFAS -->
-
 <script setup>
 import { Carousel } from '@tk2000cs/tk-ds-vue'
 import { ref } from 'vue'
